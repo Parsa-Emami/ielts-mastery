@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f3">
+  <meta name="description" content="دورهٔ ۱۲ هفته‌ای IELTS با آزمون‌های زمان‌دار، مرور خطا و بازخورد بر اساس معیارهای رسمی.">
+  <title>IELTS Mastery</title>
+  <link rel="stylesheet" href="./app/style.css">
+  <script type="module" src="./app/main.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">رفتن به محتوا</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="IELTS Mastery، خانه"><span aria-hidden="true">✦</span><b dir="ltr">IELTS Mastery</b></a>
+      <nav aria-label="منوی اصلی">
+        <a href="#home" data-nav="home"><i aria-hidden="true">◫</i> داشبورد</a>
+        <a href="#roadmap" data-nav="roadmap"><i aria-hidden="true">▥</i> رودمپ هفتگی</a>
+        <a href="#mocks" data-nav="mocks"><i aria-hidden="true">▤</i> آزمون‌های آزمایشی</a>
+        <a href="#review" data-nav="review"><i aria-hidden="true">↻</i> مرور خطاها <span id="due-count" class="due" hidden></span></a>
+        <a href="#coach" data-nav="coach"><i aria-hidden="true">✦</i> گزارش کوچینگ</a>
+      </nav>
+      <footer><a href="https://github.com/Parsa-Emami/ielts-mastery" rel="noopener">کد در GitHub ↗</a></footer>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <span id="location" class="location"></span>
+        <label class="track">مسیر آزمون
+          <select id="track">
+            <option value="academic">Academic</option>
+            <option value="general">General Training</option>
+          </select>
+        </label>
+      </header>
+      <div id="status" class="status" role="status" hidden></div>
+      <main id="content" tabindex="-1">
+        <noscript>برای اجرای آزمون‌ها و ذخیرهٔ پیشرفت، JavaScript را فعال کنید.</noscript>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
