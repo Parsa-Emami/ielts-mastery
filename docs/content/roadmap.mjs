@@ -10,7 +10,9 @@ export const links = {
   general: 'https://ielts.org/take-a-test/preparation-resources/sample-test-questions/general-training-test',
   scoring: 'https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail',
   format: 'https://ielts.org/take-a-test/test-types',
-  design: 'https://21st.dev/community/components/s/dashboard',
+  councilAcademic: 'https://takeielts.britishcouncil.org/en-gb/prepare/ielts-free-practice-mock-tests/academic',
+  councilGeneral: 'https://takeielts.britishcouncil.org/en-gb/prepare/ielts-free-practice-mock-tests/general-training',
+  councilMocks: 'https://takeielts.britishcouncil.org/prepare/ielts-ready',
 };
 
 export const roadmap = [

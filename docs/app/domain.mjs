@@ -56,7 +56,7 @@ export function score(questions, answers) {
 }
 
 export function wordCount(response) {
-  return (response.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) ?? []).length;
+  return (response.match(/\d+(?:[.,]\d+)+|[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) ?? []).length;
 }
 
 export function extendReviews(state, key, questions, answers, now) {

@@ -29,12 +29,15 @@ export function dashboard(state) {
   const current = activeWeek(state);
   const total = Object.values(state.days).filter(Boolean).length;
   const due = dueReviews(state, Date.now()).length;
-  const next = latest(state, '01', 'listening', true) ? btn('ادامهٔ هفتهٔ فعال', `#week/${current}`) : btn('شروع آزمون تشخیصی ←', examLink('01', 'listening'));
+  const pending = Object.keys(skills).find(skill => !latest(state, '01', skill, true));
+  const next = pending
+    ? btn(pending === 'listening' ? 'شروع آزمون تشخیصی ←' : 'ادامهٔ آزمون تشخیصی ←', examLink('01', pending))
+    : total === 72 ? btn('مشاهدهٔ گزارش پیشرفت', '#coach') : btn('ادامهٔ هفتهٔ فعال', `#week/${current}`);
   return `<div class="stack">
     <section class="hero">
       <div class="slim">
         <span class="pill">هفتهٔ ${num(current)} از ۱۲</span>
-        <h1>آمادگی برای IELTS Band 9</h1>
+        <h1>آمادگی برای <bdi lang="en">IELTS Band 9</bdi></h1>
         <p>با آزمون تشخیصی شروع کن، هر هفته یک مهارت را هدف بگیر و پیشرفت را با آزمون نهایی بسنج.</p>
         <div class="row">${next}</div>
       </div>
@@ -84,13 +87,19 @@ export function weekView(state, number) {
 
 export function mockList(state) {
   return `<div class="stack">${heading('آزمون‌های آزمایشی', 'از Mock 01 برای تشخیص و Mock 02 برای ارزیابی نهایی استفاده کن.')}
-  <p class="notice">سؤال‌ها تألیفی‌اند و صوت Listening با گفتار مصنوعی ساخته شده است. برای تجربهٔ طول متن، گویندگان و سرعت آزمون واقعی، نمونه‌های رسمی مسیر خودت را هم انجام بده.</p>
+  <p class="notice">متن‌های Reading فشرده‌اند و هر Mock حدود ۸ دقیقه گفتار مصنوعی برای Listening دارد. برای تمرین مدت آزمون و لهجه‌های مختلف از منابع رسمی همین صفحه استفاده کن.</p>
   ${Object.entries(sets).map(([id, set]) => `<section class="panel stack">
     <div class="row spread"><h2 dir="ltr" lang="en">${set.label}</h2><span class="pill">${set.title}</span></div>
     <div class="split skills">${Object.keys(skills).map(skill => `<a class="tile" href="${examLink(id, skill)}">${icon(skill)}
       <h3 lang="en">${skills[skill].label}</h3><small>${outcome(state, id, skill, latest(state, id, skill, true))}</small></a>`).join('')}</div>
   </section>`).join('')}
-  <div class="row">${btn('نمونه‌های رسمی IELTS ↗', official(state), true)} ${btn('قالب و معیارهای رسمی ↗', links.scoring, true)}</div></div>`;
+  <section class="panel slim">
+    <h2>نمونه‌ها و Mockهای رسمی</h2>
+    <p>نمونه‌های IELTS و British Council برای تمرین نوع سؤال، لهجه و قالب آزمون در دسترس‌اند. IELTS Ready پس از ثبت‌نام رایگان دو آزمون کامل تمرینی ارائه می‌کند.</p>
+    <div class="row">${btn('نمونه‌های IELTS ↗', official(state), true)}
+      ${btn('تمرین مسیر انتخابی در British Council ↗', state.track === 'academic' ? links.councilAcademic : links.councilGeneral, true)}
+      ${btn('Mock کامل در IELTS Ready ↗', links.councilMocks, true)} ${btn('معیارهای رسمی ↗', links.scoring, true)}</div>
+  </section></div>`;
 }
 
 export function reviewView(state) {
@@ -107,6 +116,17 @@ export function reviewView(state) {
     </section>`).join('') : `<p class="panel">برای امروز مرور آماده نیست. خطاهای Listening و Reading پس از ثبت آزمون وارد صف مرور می‌شوند.</p>`}</div>`;
 }
 
+function comparison(state) {
+  return `<section class="panel slim"><h2>مقایسهٔ آزمون تشخیصی و نهایی</h2>
+    <table><thead><tr><th scope="col">مهارت</th><th scope="col" dir="ltr">Mock 01</th><th scope="col" dir="ltr">Mock 02</th></tr></thead>
+    <tbody>${Object.entries(skills).map(([skill, label]) => `<tr><th scope="row" lang="en">${label.label}</th>
+      ${Object.keys(sets).map(id => {
+        const attempt = latest(state, id, skill, true);
+        return `<td>${attempt ? `<a href="${examLink(id, skill, attempt.uid)}"><bdi>${objective(skill) ? outcome(state, id, skill, attempt) : 'مشاهدهٔ شواهد'}</bdi></a>` : '—'}</td>`;
+      }).join('')}</tr>`).join('')}</tbody></table>
+  </section>`;
+}
+
 export function coachView(state) {
   const evidence = Object.entries(sets).flatMap(([id, set]) => Object.keys(skills).flatMap(skill => {
     const attempts = (state.sessions[keyFor(state.track, id, skill)] ?? []).filter(s => s.finished);
@@ -119,6 +139,7 @@ export function coachView(state) {
   return `<div class="stack">
     ${heading('گزارش کوچینگ', 'تلاش‌های ثبت‌شده را مقایسه کن و فقط شواهدی را که می‌خواهی خصوصی به اشتراک بگذار.')}
     <div class="notice"><b>اقدام بعدی</b><p>${next}</p></div>
+    ${comparison(state)}
     <section class="panel slim"><h2>سابقهٔ آزمون‌ها</h2>
       ${evidence.length ? `<div class="slim">${evidence.map(({ id, set, skill, entry }) => `<div class="row spread"><a href="${examLink(id, skill, entry.uid)}">${set.label} · ${skills[skill].label}</a><bdi>${outcome(state, id, skill, entry)}</bdi><small>${localDate(entry.finished)}</small></div>`).join('')}</div>` : '<p class="muted">هنوز آزمون تکمیل‌شده‌ای وجود ندارد.</p>'}
     </section>

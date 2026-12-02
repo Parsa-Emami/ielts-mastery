@@ -29,8 +29,7 @@ test('each pathway has two complete mock formats and a 72-session roadmap', () =
       for (const skill of ['listening', 'reading']) {
         const questions = questionsFor(material(track, id, skill));
         assert.equal(questions.length, 40);
-        assert.ok(questions.every(q => q.prompt && q.evidence && q.accepted.length === 1 ||
-          q.prompt && q.evidence && q.accepted.length > 1));
+        assert.ok(questions.every(q => q.prompt && q.evidence && q.accepted.length > 0));
         for (const q of questions) {
           assert.ok(q.accepted.every(answer => correct(q, answer)));
           if (q.options) assert.ok(q.options.includes(q.accepted[0]));
@@ -48,6 +47,7 @@ test('scoring normalizes case and whitespace while preserving word limits and sp
   assert.ok(!correct(q, 'more water use'));
   assert.ok(!correct(q, 'watter use'));
   assert.equal(wordCount("I’ve used case-by-case checks."), 4);
+  assert.equal(wordCount("Up from 55,000 to 11.5 million."), 6);
 });
 
 test('timers, drafts, retakes and track keys persist through export and import', () => {

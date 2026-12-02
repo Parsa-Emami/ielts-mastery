@@ -112,8 +112,9 @@ a:focus-visible, button:focus-visible { border-radius: 6px; }
 @media (max-width: 680px) {
   .layout { display: block; }
   .sidebar { position: static; height: auto; padding: 11px 13px; gap: 9px; border: 0; border-block-end: 1px solid var(--line); }
-  .sidebar nav { display: flex; overflow-x: auto; padding: 4px; }
-  .sidebar nav a { white-space: nowrap; min-height: 40px; }
+  .sidebar nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .sidebar nav a { font-size: .73rem; padding: 4px 6px; gap: 5px; min-height: 40px; }
+  .sidebar nav i { width: 1rem; flex: 0 0 1rem; }
   .sidebar footer { display: none; }
   .topbar { height: auto; min-height: 59px; }
   .hero { min-height: 0; grid-template-columns: minmax(0,1fr) auto; }
